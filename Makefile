@@ -12,7 +12,6 @@ down-cloudflared:
 up-nginx:
 	kubectl rollout status deployment/downloader-deploy -n finsky-apps --timeout=120s
 	kubectl rollout status deployment/filebrowser-deploy -n finsky-platform --timeout=120s
-	kubectl rollout status deployment/adguard-deploy -n finsky-platform --timeout=120s
 	kubectl rollout status deployment/uptime-kuma-deploy -n finsky-platform --timeout=120s
 	kubectl rollout status deployment/typing-duel-deploy -n finsky-apps --timeout=120s
 	kubectl apply -k k8s/platform/nginx/
@@ -78,9 +77,9 @@ up-game:	up-typing-duel
 down-game:	down-typing-duel
 
 ### === finsky.my.id ===
-up:	up-cloudflared up-downloader up-kuma up-adguard up-filebrowser up-game up-grafana up-nginx
+up:	up-cloudflared up-downloader up-kuma up-filebrowser up-game up-nginx
 
-down:	down-cloudflared down-downloader down-kuma down-adguard down-filebrowser down-game down-grafana down-nginx
+down:	down-cloudflared down-downloader down-kuma down-filebrowser down-game down-nginx
 
 get:
-	@kubectl get pods -A | grep "finsky" || echo "no pod found."
+	@kubectl get pods -A -o wide | grep "finsky" || echo "no pod found."

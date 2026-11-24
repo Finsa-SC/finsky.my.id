@@ -9,12 +9,15 @@ spec:
   selector:
     matchLabels:
       app: adguard
-  strategy: {}
   template:
     metadata:
       labels:
         app: adguard
     spec:
+      securityContext:
+        fsGroup: 1004
+        fsGroupChangePolicy: OnRootMismatch
+
       containers:
         - name: adguardhome
           image: adguard/adguardhome:latest
@@ -27,4 +30,3 @@ spec:
         - name: adguard-storage
           persistentVolumeClaim:
             claimName: adguard-home-pvc
-status: {}

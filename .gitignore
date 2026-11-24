@@ -60,3 +60,4 @@ uptime-kuma/*.db-*
 uptime-kuma/*.db
 *secret*.yaml
 !*secret*.enc.yaml
+*-pv.yaml

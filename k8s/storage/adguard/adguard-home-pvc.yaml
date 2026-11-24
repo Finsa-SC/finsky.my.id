@@ -4,6 +4,7 @@ metadata:
   name: adguard-home-pvc
   namespace: finsky-platform
 spec:
+  storageClassName: "nfs-retain"
   accessModes:
     - ReadWriteOnce
   resources:
